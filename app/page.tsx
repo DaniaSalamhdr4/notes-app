@@ -1,4 +1,4 @@
-import Counter from "@/components/counter";
+import Counter from "@/components/Counter";
 import Clock from "@/components/Clock";
 export default function Home() {
   return (
