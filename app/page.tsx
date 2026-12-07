@@ -1,15 +1,23 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect , useState} from "react";
 import { useRouter } from "next/navigation";
 import { signOut } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { useAuth } from "@/components/AuthProvider";
-
+import {addNote} from "@/lib/notes";
 export default function Home() {
   const { user, loading } = useAuth();
   const router = useRouter();
+  const [title, setTitle] = useState("");
+  const [content, setContent] = useState("");
 
+  async function handleAdd() {
+    if (!user || !title.trim()) return;
+    await addNote(user.uid, title, content);
+   setTitle("");
+   setContent("");
+  }
   useEffect(() => {
     if (!loading && !user) {
       router.replace("/login");
@@ -30,6 +38,26 @@ export default function Home() {
       >
         Sign out
       </button>
+      <div className="mt-8 max-w-md">
+  <input
+    className="w-full rounded border p-2"
+    placeholder="Title"
+    value={title}
+    onChange={(e) => setTitle(e.target.value)}
+  />
+  <textarea
+    className="mt-2 w-full rounded border p-2"
+    placeholder="Content"
+    value={content}
+    onChange={(e) => setContent(e.target.value)}
+  />
+  <button
+    className="mt-2 rounded bg-blue-600 px-4 py-2 text-white"
+    onClick={handleAdd}
+  >
+    Add note
+  </button>
+</div>
     </main>
   );
 }
