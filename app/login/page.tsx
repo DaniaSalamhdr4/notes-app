@@ -1,26 +1,54 @@
 "use client";
 
 import { useState } from "react";
-import { createUserWithEmailAndPassword } from "firebase/auth";
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+} from "firebase/auth";
 import { auth } from "@/lib/firebase";
+import { useAuth } from "@/components/AuthProvider";
 
 export default function LoginPage() {
+  const { user, loading } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
+
+  function errorText(error: unknown) {
+    return error instanceof Error ? error.message : "Unknown error";
+  }
 
   async function handleSignUp() {
     try {
       const cred = await createUserWithEmailAndPassword(auth, email, password);
       setMessage(`Account created: ${cred.user.email}`);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Unknown error");
+      setMessage(errorText(error));
     }
+  }
+
+  async function handleSignIn() {
+    try {
+      const cred = await signInWithEmailAndPassword(auth, email, password);
+      setMessage(`Signed in: ${cred.user.email}`);
+    } catch (error) {
+      setMessage(errorText(error));
+    }
+  }
+
+  async function handleSignOut() {
+    await signOut(auth);
+    setMessage("Signed out");
   }
 
   return (
     <main className="mx-auto max-w-sm p-8">
       <h1 className="text-2xl font-bold">Login</h1>
+
+      <p className="mt-2 text-sm">
+        Current user: {loading ? "checking..." : user ? user.email : "none"}
+      </p>
 
       <input
         className="mt-4 w-full rounded border p-2"
@@ -37,12 +65,26 @@ export default function LoginPage() {
         onChange={(e) => setPassword(e.target.value)}
       />
 
-      <button
-        className="mt-4 rounded bg-blue-600 px-4 py-2 text-white"
-        onClick={handleSignUp}
-      >
-        Sign up
-      </button>
+      <div className="mt-4 flex gap-2">
+        <button
+          className="rounded bg-blue-600 px-4 py-2 text-white"
+          onClick={handleSignUp}
+        >
+          Sign up
+        </button>
+        <button
+          className="rounded bg-green-600 px-4 py-2 text-white"
+          onClick={handleSignIn}
+        >
+          Sign in
+        </button>
+        <button
+          className="rounded bg-gray-600 px-4 py-2 text-white"
+          onClick={handleSignOut}
+        >
+          Sign out
+        </button>
+      </div>
 
       {message && <p className="mt-4 text-sm">{message}</p>}
     </main>
