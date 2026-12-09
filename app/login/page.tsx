@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  signOut,
   signInWithPopup,
   GoogleAuthProvider,
 } from "firebase/auth";
@@ -53,10 +52,6 @@ async function handleGoogle() {
     setMessage(errorText(error));
   }
 }
-  async function handleSignOut() {
-    await signOut(auth);
-    setMessage("Signed out");
-  }
 
   return (
     <main className="mx-auto max-w-sm p-8">
@@ -81,33 +76,33 @@ async function handleGoogle() {
         onChange={(e) => setPassword(e.target.value)}
       />
 
-      <div className="mt-4 flex gap-2">
-        <button
-          className="rounded bg-blue-600 px-4 py-2 text-white"
-          onClick={handleSignUp}
-        >
-          Sign up
-        </button>
-        <button
-  className="mt-2 w-full rounded border px-4 py-2"
+<div className="mt-4 flex gap-2">
+  <button
+    className="flex-1 rounded bg-green-600 px-4 py-2 text-white"
+    onClick={handleSignIn}
+  >
+    Sign in
+  </button>
+  <button
+    className="flex-1 rounded bg-blue-600 px-4 py-2 text-white"
+    onClick={handleSignUp}
+  >
+    Sign up
+  </button>
+</div>
+
+<div className="my-4 flex items-center gap-2 text-sm text-gray-500">
+  <hr className="flex-1" />
+  or
+  <hr className="flex-1" />
+</div>
+
+<button
+  className="w-full rounded border px-4 py-2"
   onClick={handleGoogle}
 >
   Continue with Google
 </button>
-        <button
-          className="rounded bg-green-600 px-4 py-2 text-white"
-          onClick={handleSignIn}
-        >
-          Sign in
-        </button>
-        <button
-          className="rounded bg-gray-600 px-4 py-2 text-white"
-          onClick={handleSignOut}
-        >
-          Sign out
-        </button>
-      </div>
-
       {message && <p className="mt-4 text-sm">{message}</p>}
     </main>
   );
