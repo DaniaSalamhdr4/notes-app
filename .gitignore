@@ -43,3 +43,6 @@ next-env.d.ts
 # firebase
 *-debug.log
 .firebase/
+
+# local tool config
+opencode.json

@@ -16,7 +16,7 @@ export default function LoginPage() {
   const router = useRouter();
   useEffect(() => {
     if (!loading && user) {
-      router.replace("/");
+     router.replace("/notes")
     }
   }, [loading, user, router]);
 
