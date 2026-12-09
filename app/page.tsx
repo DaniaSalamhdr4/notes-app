@@ -15,19 +15,43 @@ export default function Home() {
   const [content, setContent] = useState("");
   const [notes, setNotes] = useState<Note[]>([]);
   const [image, setImage] = useState<File | null>(null);
+  const [notesLoading, setNotesLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
 
-  async function handleAdd() {
-    if (!user || !title.trim()) return;
+async function handleAdd() {
+  if (!user || !title.trim()) {
+    setError("Please enter a title.");
+    return;
+  }
+  if (image && image.size > 5 * 1024 * 1024) {
+    setError("Image must be smaller than 5MB.");
+    return;
+  }
+
+  setError("");
+  setSaving(true);
+  try {
     await addNote(user.uid, title, content, image);
     setTitle("");
     setContent("");
     setImage(null);
+  } catch (e) {
+    console.error(e);
+    setError("Could not save the note. Please try again.");
+  } finally {
+    setSaving(false);
   }
+}
   useEffect(() => {
-  if (!user) return;
-  const unsubscribe = subscribeToNotes(user.uid, setNotes);
-  return () => unsubscribe();
-}, [user]);
+    if (!user) return;
+    const unsubscribe = subscribeToNotes(user.uid, (list) => {
+      setNotes(list);
+      setNotesLoading(false);
+    });
+    return () => unsubscribe();
+  }, [user]);
+
   useEffect(() => {
     if (!loading && !user) {
       router.replace("/login");
@@ -68,18 +92,28 @@ export default function Home() {
     accept="image/*"
     onChange={(e) => setImage(e.target.files?.[0] ?? null)}
   />
-  <button
-    className="mt-2 rounded bg-blue-600 px-4 py-2 text-white"
-    onClick={handleAdd}
-  >
-    Add note
-  </button>
+    <button
+      className="mt-2 rounded bg-blue-600 px-4 py-2 text-white disabled:opacity-50"
+      onClick={handleAdd}
+      disabled={saving}
+    >
+      {saving ? "Saving..." : "Add note"}
+    </button>
+    {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
 </div>
-<ul className="mt-6 max-w-md space-y-2">
+{notesLoading ? (
+  <p className="mt-6 text-sm text-gray-500">Loading notes...</p>
+) : notes.length === 0 ? (
+  <p className="mt-6 text-sm text-gray-500">
+    No notes yet. Add your first one above.
+  </p>
+) : (
+  <ul className="mt-6 max-w-md space-y-2">
     {notes.map((note) => (
-    <NoteItem key={note.id} note={note} />
-  ))}
-</ul>
+      <NoteItem key={note.id} note={note} />
+    ))}
+  </ul>
+)}
     </main>
   );
 }
