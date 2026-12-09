@@ -54,9 +54,9 @@ async function handleGoogle() {
 }
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-cream px-4">
-      <div className="w-full max-w-sm bg-white rounded-2xl shadow-xl p-10">
-        <h1 className="text-3xl font-semibold text-navy tracking-tight text-center">Login</h1>
+    <main className="min-h-screen flex items-center justify-center bg-cream px-4 animate-fade-in">
+      <div className="w-full max-w-sm bg-white rounded-2xl shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] transition-shadow duration-300 p-10">
+        <h1 className="text-3xl font-semibold text-navy tracking-tight text-center animate-slide-up-fade">Login</h1>
 
         <p className="mt-2 text-sm text-navy/60 text-center">
           Current user: {loading ? "checking..." : user ? user.email : "none"}
@@ -69,7 +69,7 @@ async function handleGoogle() {
             </label>
             <input
               id="email"
-              className="w-full rounded-lg border border-navy/20 bg-white px-4 py-3 text-base placeholder:text-navy/40 focus:outline-none focus:border-sky focus:ring-2 focus:ring-aqua/30 transition-colors duration-200"
+              className="w-full rounded-lg border border-navy/20 bg-white px-4 py-3 text-base placeholder:text-navy/40 focus:border-sky focus-ring transition-colors duration-200"
               type="email"
               placeholder="Email"
               value={email}
@@ -82,7 +82,7 @@ async function handleGoogle() {
             </label>
             <input
               id="password"
-              className="w-full rounded-lg border border-navy/20 bg-white px-4 py-3 text-base placeholder:text-navy/40 focus:outline-none focus:border-sky focus:ring-2 focus:ring-aqua/30 transition-colors duration-200"
+              className="w-full rounded-lg border border-navy/20 bg-white px-4 py-3 text-base placeholder:text-navy/40 focus:border-sky focus-ring transition-colors duration-200"
               type="password"
               placeholder="Password (min 6 chars)"
               value={password}
@@ -90,17 +90,17 @@ async function handleGoogle() {
             />
           </div>
 
-          <div className="flex gap-3">
+          <div className="flex flex-col sm:flex-row gap-3">
             <button
               type="button"
-              className="flex-1 rounded-lg bg-navy px-4 py-3 text-white font-medium hover:bg-sky active:bg-navy/80 focus:outline-none focus:ring-2 focus:ring-aqua focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
+              className="flex-1 rounded-lg bg-navy px-4 py-3 text-white font-medium hover:bg-sky active:bg-navy/90 hover-lift focus-ring disabled:opacity-50 disabled:hover:translate-y-0 disabled:cursor-not-allowed transition-colors duration-200"
               onClick={handleSignIn}
             >
               Sign in
             </button>
             <button
               type="button"
-              className="flex-1 rounded-lg bg-white border border-sky px-4 py-3 text-navy font-medium hover:bg-cream active:bg-cream/80 focus:outline-none focus:ring-2 focus:ring-aqua focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
+              className="flex-1 rounded-lg bg-white border border-sky px-4 py-3 text-navy font-medium hover:bg-cream active:bg-cream/80 hover-lift focus-ring disabled:opacity-50 disabled:hover:translate-y-0 disabled:cursor-not-allowed transition-colors duration-200"
               onClick={handleSignUp}
             >
               Sign up
@@ -118,14 +118,14 @@ async function handleGoogle() {
 
           <button
             type="button"
-            className="w-full rounded-lg border border-sky px-4 py-3 text-navy font-medium hover:bg-cream active:bg-cream/80 focus:outline-none focus:ring-2 focus:ring-aqua focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200 flex items-center justify-center gap-2"
+            className="w-full rounded-lg border border-sky px-4 py-3 text-navy font-medium hover:bg-cream active:bg-cream/80 hover-lift focus-ring disabled:opacity-50 disabled:hover:translate-y-0 disabled:cursor-not-allowed transition-colors duration-200 flex items-center justify-center gap-2"
             onClick={handleGoogle}
           >
             Continue with Google
           </button>
 
           {message && (
-            <p className="mt-5 rounded-lg bg-cream border border-sky/30 px-4 py-3 text-sm text-navy text-center">
+            <p className="mt-5 rounded-lg bg-cream border border-sky/30 px-4 py-3 text-sm text-navy text-center animate-fade-in">
               {message}
             </p>
           )}

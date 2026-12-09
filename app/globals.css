@@ -10,15 +10,85 @@
   --color-sky: #4688BD;
   --color-aqua: #83D7EA;
   --color-cream: #F0EFE0;
+  --shadow-card: 0 2px 8px -2px rgb(48 75 142 / 0.08), 0 4px 16px -4px rgb(48 75 142 / 0.06);
+  --shadow-card-hover: 0 8px 24px -4px rgb(48 75 142 / 0.12), 0 12px 32px -8px rgb(48 75 142 / 0.08);
+  --shadow-button: 0 2px 4px -1px rgb(48 75 142 / 0.1);
+  --shadow-button-hover: 0 4px 12px -2px rgb(48 75 142 / 0.15);
 }
 
 :root {
   color-scheme: light;
 }
 
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+
+@utility animate-fade-in {
+  animation: fade-in 300ms ease-out forwards;
+}
+
+@utility animate-slide-up-fade {
+  animation: slide-up-fade 300ms ease-out forwards;
+}
+
+@utility animate-scale-in {
+  animation: scale-in 200ms ease-out forwards;
+}
+
+@utility animate-shake {
+  animation: shake 400ms ease-in-out;
+}
+
+@utility focus-ring {
+  focus-visible: outline-none;
+  focus-visible: ring-2;
+  focus-visible: ring-aqua;
+  focus-visible: ring-offset-2;
+  focus-visible: ring-offset-white;
+}
+
+@utility hover-lift {
+  hover: -translate-y-0.5;
+  hover: shadow-[var(--shadow-card-hover)];
+  active: scale-[0.98];
+  transition: all 200ms ease-out;
+}
+
+@utility transition-smooth {
+  transition: all 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-slide-up-fade,
+  .animate-scale-in,
+  .animate-shake {
+    animation: none !important;
+  }
+}
 
 body {
   background: #F0EFE0;
   color: #1f2937;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }

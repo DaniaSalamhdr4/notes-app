@@ -22,26 +22,26 @@ export default function NoteItem({ note }: { note: Note }) {
 
   if (editing) {
     return (
-      <li className="bg-white border border-sky/30 rounded-lg p-4">
+      <li className="bg-white border border-sky/30 rounded-lg p-4 animate-scale-in">
         <input
-          className="w-full rounded-lg border border-navy/20 bg-white px-4 py-3 text-base placeholder:text-navy/40 focus:outline-none focus:border-sky focus:ring-2 focus:ring-aqua/30 transition-colors duration-200"
+          className="w-full rounded-lg border border-navy/20 bg-white px-4 py-3 text-base placeholder:text-navy/40 focus:border-sky focus-ring transition-colors duration-200"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
         />
         <textarea
-          className="mt-2 w-full rounded-lg border border-navy/20 bg-white px-4 py-3 text-base placeholder:text-navy/40 focus:outline-none focus:border-sky focus:ring-2 focus:ring-aqua/30 transition-colors duration-200"
+          className="mt-2 w-full rounded-lg border border-navy/20 bg-white px-4 py-3 text-base placeholder:text-navy/40 focus:border-sky focus-ring transition-colors duration-200"
           value={content}
           onChange={(e) => setContent(e.target.value)}
         />
         <div className="mt-3 flex gap-3">
           <button
-            className="rounded-lg bg-navy px-4 py-2 text-white font-medium text-sm hover:bg-sky active:bg-navy/80 focus:outline-none focus:ring-2 focus:ring-aqua focus:ring-offset-2 transition-colors duration-200"
+            className="rounded-lg bg-navy px-4 py-2 text-white font-medium text-sm hover:bg-sky active:bg-navy/90 hover-lift focus-ring transition-colors duration-200"
             onClick={handleSave}
           >
             Save
           </button>
           <button
-            className="rounded-lg bg-white border border-sky px-4 py-2 text-navy font-medium text-sm hover:bg-cream active:bg-cream/80 focus:outline-none focus:ring-2 focus:ring-aqua focus:ring-offset-2 transition-colors duration-200"
+            className="rounded-lg bg-white border border-sky px-4 py-2 text-navy font-medium text-sm hover:bg-cream active:bg-cream/80 hover-lift focus-ring transition-colors duration-200"
             onClick={handleCancel}
           >
             Cancel
@@ -52,7 +52,7 @@ export default function NoteItem({ note }: { note: Note }) {
   }
 
   return (
-    <li className="bg-white border border-sky/30 rounded-lg p-4">
+    <li className="bg-white border border-sky/30 rounded-lg p-4 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] hover:border-sky/50 hover:-translate-y-0.5 transition-all duration-300">
       <h2 className="font-bold text-navy">{note.title}</h2>
       <p className="mt-1 text-sm text-navy/70">{note.content}</p>
       {note.imageUrl && (
@@ -60,7 +60,7 @@ export default function NoteItem({ note }: { note: Note }) {
         <img
           src={note.imageUrl}
           alt={note.title}
-          className="mt-2 max-h-48 rounded border border-sky/20"
+          className="mt-2 max-h-48 rounded border border-sky/20 transition-transform duration-500 hover:scale-[1.01]"
         />
       )}
       <div className="mt-3 flex gap-3">
