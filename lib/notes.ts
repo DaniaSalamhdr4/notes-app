@@ -6,6 +6,9 @@ import {
   query,
   serverTimestamp,
   where,
+  deleteDoc,
+  doc,
+updateDoc,
 } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 
@@ -42,4 +45,12 @@ export function subscribeToNotes(
     }));
     callback(notes);
   });
+}
+
+export async function deleteNote(id: string) {
+  await deleteDoc(doc(db, "notes", id));
+}
+
+export async function updateNote(id: string, title: string, content: string) {
+  await updateDoc(doc(db, "notes", id), { title, content });
 }

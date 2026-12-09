@@ -6,6 +6,7 @@ import { signOut } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { useAuth } from "@/components/AuthProvider";
 import {addNote , subscribeToNotes, type  Note} from "@/lib/notes";
+import NoteItem from "@/components/NoteItem";
 
 export default function Home() {
   const { user, loading } = useAuth();
@@ -66,11 +67,8 @@ export default function Home() {
   </button>
 </div>
 <ul className="mt-6 max-w-md space-y-2">
-  {notes.map((note) => (
-    <li key={note.id} className="rounded border p-3">
-      <h2 className="font-bold">{note.title}</h2>
-      <p className="text-sm">{note.content}</p>
-    </li>
+    {notes.map((note) => (
+    <NoteItem key={note.id} note={note} />
   ))}
 </ul>
     </main>
