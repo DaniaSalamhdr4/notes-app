@@ -4,72 +4,75 @@
   --color-navy: #304B8E;
   --color-sky: #4688BD;
   --color-aqua: #83D7EA;
-  --color-cream: #F0EFE0;
-  --shadow-card: 0 2px 8px -2px rgb(48 75 142 / 0.08), 0 4px 16px -4px rgb(48 75 142 / 0.06);
-  --shadow-card-hover: 0 8px 24px -4px rgb(48 75 142 / 0.12), 0 12px 32px -8px rgb(48 75 142 / 0.08);
-  --shadow-button: 0 2px 4px -1px rgb(48 75 142 / 0.1);
-  --shadow-button-hover: 0 4px 12px -2px rgb(48 75 142 / 0.15);
+  --color-mist: #EEF4FB;
+  --color-ice: #DCEBF7;
+  /* مؤقتاً: cream صار نفس mist حتى ما تنكسر الصفحات الحالية */
+  --color-cream: #EEF4FB;
 }
 
 :root {
   color-scheme: light;
+  --shadow-glass: 0 8px 32px -8px rgb(48 75 142 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.8);
+  --shadow-glass-hover: 0 16px 40px -8px rgb(48 75 142 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --shadow-card: 0 2px 8px -2px rgb(48 75 142 / 0.08), 0 4px 16px -4px rgb(48 75 142 / 0.06);
+  --shadow-card-hover: 0 8px 24px -4px rgb(48 75 142 / 0.12), 0 12px 32px -8px rgb(48 75 142 / 0.08);
+  --shadow-button-hover: 0 4px 12px -2px rgb(48 75 142 / 0.15);
 }
 
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+/* الخلفية: تدرج فاتح + بقع ضوء ضبابية (هي اللي بتظهّر الزجاج) */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #EEF4FB 0%, #DCEBF7 100%) fixed;
+  color: #1f2937;
+  font-family: var(--font-sans, system-ui), system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-@keyframes slide-up-fade {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40rem 40rem at 10% 8%, rgb(131 215 234 / 0.45), transparent 60%),
+    radial-gradient(36rem 36rem at 92% 18%, rgb(70 136 189 / 0.25), transparent 60%),
+    radial-gradient(42rem 42rem at 50% 105%, rgb(131 215 234 / 0.35), transparent 60%);
 }
 
-@keyframes scale-in {
-  from { opacity: 0; transform: scale(0.97); }
-  to { opacity: 1; transform: scale(1); }
+/* الزجاج */
+@utility glass {
+  background: rgb(255 255 255 / 0.6);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgb(255 255 255 / 0.7);
+  box-shadow: var(--shadow-glass);
 }
 
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  20%, 60% { transform: translateX(-4px); }
-  40%, 80% { transform: translateX(4px); }
+@utility glass-hover {
+  transition: box-shadow 250ms ease-out, transform 250ms ease-out;
+  &:hover {
+    box-shadow: var(--shadow-glass-hover);
+    transform: translateY(-2px);
+  }
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
+/* الحركات */
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slide-up-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes scale-in { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes fade-in-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 
-@keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+@utility animate-fade-in { animation: fade-in 300ms ease-out forwards; }
+@utility animate-slide-up-fade { animation: slide-up-fade 300ms ease-out forwards; }
+@utility animate-scale-in { animation: scale-in 200ms ease-out forwards; }
+@utility animate-shake { animation: shake 400ms ease-in-out; }
+@utility animate-float { animation: float 4s ease-in-out infinite; }
+@utility animate-fade-in-up { animation: fade-in-up 600ms ease-out forwards; }
 
-@utility animate-fade-in {
-  animation: fade-in 300ms ease-out forwards;
-}
-
-@utility animate-slide-up-fade {
-  animation: slide-up-fade 300ms ease-out forwards;
-}
-
-@utility animate-scale-in {
-  animation: scale-in 200ms ease-out forwards;
-}
-
-@utility animate-shake {
-  animation: shake 400ms ease-in-out;
-}
-
-@utility animate-float {
-  animation: float 4s ease-in-out infinite;
-}
-
-@utility animate-fade-in-up {
-  animation: fade-in-up 600ms ease-out forwards;
-}
-
+/* الصيغة الصحيحة لـ Tailwind 4 */
 @utility focus-ring {
   &:focus-visible {
     @apply outline-none ring-2 ring-aqua ring-offset-2 ring-offset-white;
@@ -86,10 +89,6 @@
   }
 }
 
-@utility transition-smooth {
-  transition: all 200ms ease-out;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in,
   .animate-slide-up-fade,
@@ -99,12 +98,4 @@
   .animate-fade-in-up {
     animation: none !important;
   }
-}
-
-body {
-  background: #F0EFE0;
-  color: #1f2937;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
