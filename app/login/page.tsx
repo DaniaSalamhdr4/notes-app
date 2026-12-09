@@ -6,6 +6,8 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signOut,
+  signInWithPopup,
+  GoogleAuthProvider,
 } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { useAuth } from "@/components/AuthProvider";
@@ -44,7 +46,13 @@ export default function LoginPage() {
       setMessage(errorText(error));
     }
   }
-
+async function handleGoogle() {
+  try {
+    await signInWithPopup(auth, new GoogleAuthProvider());
+  } catch (error) {
+    setMessage(errorText(error));
+  }
+}
   async function handleSignOut() {
     await signOut(auth);
     setMessage("Signed out");
@@ -80,6 +88,12 @@ export default function LoginPage() {
         >
           Sign up
         </button>
+        <button
+  className="mt-2 w-full rounded border px-4 py-2"
+  onClick={handleGoogle}
+>
+  Continue with Google
+</button>
         <button
           className="rounded bg-green-600 px-4 py-2 text-white"
           onClick={handleSignIn}
