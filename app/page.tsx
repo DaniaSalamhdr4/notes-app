@@ -5,12 +5,14 @@ import { useRouter } from "next/navigation";
 import { signOut } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { useAuth } from "@/components/AuthProvider";
-import {addNote} from "@/lib/notes";
+import {addNote , subscribeToNotes, type  Note} from "@/lib/notes";
+
 export default function Home() {
   const { user, loading } = useAuth();
   const router = useRouter();
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
+  const [notes, setNotes] = useState<Note[]>([]);
 
   async function handleAdd() {
     if (!user || !title.trim()) return;
@@ -18,6 +20,11 @@ export default function Home() {
    setTitle("");
    setContent("");
   }
+  useEffect(() => {
+  if (!user) return;
+  const unsubscribe = subscribeToNotes(user.uid, setNotes);
+  return () => unsubscribe();
+}, [user]);
   useEffect(() => {
     if (!loading && !user) {
       router.replace("/login");
@@ -58,6 +65,14 @@ export default function Home() {
     Add note
   </button>
 </div>
+<ul className="mt-6 max-w-md space-y-2">
+  {notes.map((note) => (
+    <li key={note.id} className="rounded border p-3">
+      <h2 className="font-bold">{note.title}</h2>
+      <p className="text-sm">{note.content}</p>
+    </li>
+  ))}
+</ul>
     </main>
   );
 }

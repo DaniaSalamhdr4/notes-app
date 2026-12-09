@@ -1,5 +1,20 @@
-import { addDoc, collection, serverTimestamp } from "firebase/firestore";
+import {
+  addDoc,
+  collection,
+  onSnapshot,
+  orderBy,
+  query,
+  serverTimestamp,
+  where,
+} from "firebase/firestore";
 import { db } from "@/lib/firebase";
+
+export type Note = {
+  id: string;
+  uid: string;
+  title: string;
+  content: string;
+};
 
 export async function addNote(uid: string, title: string, content: string) {
   await addDoc(collection(db, "notes"), {
@@ -7,5 +22,24 @@ export async function addNote(uid: string, title: string, content: string) {
     title,
     content,
     createdAt: serverTimestamp(),
+  });
+}
+
+export function subscribeToNotes(
+  uid: string,
+  callback: (notes: Note[]) => void,
+) {
+  const q = query(
+    collection(db, "notes"),
+    where("uid", "==", uid),
+    orderBy("createdAt", "desc"),
+  );
+
+  return onSnapshot(q, (snapshot) => {
+    const notes = snapshot.docs.map((d) => ({
+      id: d.id,
+      ...(d.data() as Omit<Note, "id">),
+    }));
+    callback(notes);
   });
 }
