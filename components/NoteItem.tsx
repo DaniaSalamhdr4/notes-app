@@ -50,6 +50,14 @@ export default function NoteItem({ note }: { note: Note }) {
     <li className="rounded border p-3">
       <h2 className="font-bold">{note.title}</h2>
       <p className="text-sm">{note.content}</p>
+      {note.imageUrl && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={note.imageUrl}
+          alt={note.title}
+          className="mt-2 max-h-48 rounded"
+        />
+      )}
       <button
         className="mt-2 mr-3 text-sm text-blue-600"
         onClick={() => setEditing(true)}

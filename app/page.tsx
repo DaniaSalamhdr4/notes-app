@@ -14,12 +14,14 @@ export default function Home() {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [notes, setNotes] = useState<Note[]>([]);
+  const [image, setImage] = useState<File | null>(null);
 
   async function handleAdd() {
     if (!user || !title.trim()) return;
-    await addNote(user.uid, title, content);
-   setTitle("");
-   setContent("");
+    await addNote(user.uid, title, content, image);
+    setTitle("");
+    setContent("");
+    setImage(null);
   }
   useEffect(() => {
   if (!user) return;
@@ -59,6 +61,13 @@ export default function Home() {
     value={content}
     onChange={(e) => setContent(e.target.value)}
   />
+  <input
+  key={image ? "has-image" : "no-image"}
+  className="mt-2 block w-full text-sm"
+  type="file"
+  accept="image/*"
+  onChange={(e) => setImage(e.target.files?.[0] ?? null)}
+/>
   <button
     className="mt-2 rounded bg-blue-600 px-4 py-2 text-white"
     onClick={handleAdd}

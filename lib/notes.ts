@@ -10,20 +10,38 @@ import {
   doc,
 updateDoc,
 } from "firebase/firestore";
-import { db } from "@/lib/firebase";
-
+import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
+import { db, storage } from "@/lib/firebase";
 export type Note = {
   id: string;
   uid: string;
   title: string;
   content: string;
+  imageUrl?: string;
+  imagePath?: string;
 };
 
-export async function addNote(uid: string, title: string, content: string) {
+export async function addNote(
+  uid: string,
+  title: string,
+  content: string,
+  image?: File | null,
+) {
+  let imageUrl: string | undefined;
+  let imagePath: string | undefined;
+
+  if (image) {
+    imagePath = `users/${uid}/notes/${crypto.randomUUID()}-${image.name}`;
+    const storageRef = ref(storage, imagePath);
+    await uploadBytes(storageRef, image);
+    imageUrl = await getDownloadURL(storageRef);
+  }
+
   await addDoc(collection(db, "notes"), {
     uid,
     title,
     content,
+    ...(imageUrl && { imageUrl, imagePath }),
     createdAt: serverTimestamp(),
   });
 }
