@@ -22,54 +22,61 @@ export default function NoteItem({ note }: { note: Note }) {
 
   if (editing) {
     return (
-      <li className="rounded border p-3">
+      <li className="bg-white border border-sky/30 rounded-lg p-4">
         <input
-          className="w-full rounded border p-2"
+          className="w-full rounded-lg border border-navy/20 bg-white px-4 py-3 text-base placeholder:text-navy/40 focus:outline-none focus:border-sky focus:ring-2 focus:ring-aqua/30 transition-colors duration-200"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
         />
         <textarea
-          className="mt-2 w-full rounded border p-2"
+          className="mt-2 w-full rounded-lg border border-navy/20 bg-white px-4 py-3 text-base placeholder:text-navy/40 focus:outline-none focus:border-sky focus:ring-2 focus:ring-aqua/30 transition-colors duration-200"
           value={content}
           onChange={(e) => setContent(e.target.value)}
         />
-        <button
-          className="mt-2 mr-3 text-sm text-green-700"
-          onClick={handleSave}
-        >
-          Save
-        </button>
-        <button className="mt-2 text-sm text-gray-600" onClick={handleCancel}>
-          Cancel
-        </button>
+        <div className="mt-3 flex gap-3">
+          <button
+            className="rounded-lg bg-navy px-4 py-2 text-white font-medium text-sm hover:bg-sky active:bg-navy/80 focus:outline-none focus:ring-2 focus:ring-aqua focus:ring-offset-2 transition-colors duration-200"
+            onClick={handleSave}
+          >
+            Save
+          </button>
+          <button
+            className="rounded-lg bg-white border border-sky px-4 py-2 text-navy font-medium text-sm hover:bg-cream active:bg-cream/80 focus:outline-none focus:ring-2 focus:ring-aqua focus:ring-offset-2 transition-colors duration-200"
+            onClick={handleCancel}
+          >
+            Cancel
+          </button>
+        </div>
       </li>
     );
   }
 
   return (
-    <li className="rounded border p-3">
-      <h2 className="font-bold">{note.title}</h2>
-      <p className="text-sm">{note.content}</p>
+    <li className="bg-white border border-sky/30 rounded-lg p-4">
+      <h2 className="font-bold text-navy">{note.title}</h2>
+      <p className="mt-1 text-sm text-navy/70">{note.content}</p>
       {note.imageUrl && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={note.imageUrl}
           alt={note.title}
-          className="mt-2 max-h-48 rounded"
+          className="mt-2 max-h-48 rounded border border-sky/20"
         />
       )}
-      <button
-        className="mt-2 mr-3 text-sm text-blue-600"
-        onClick={() => setEditing(true)}
-      >
-        Edit
-      </button>
-      <button
-        className="mt-2 text-sm text-red-600"
-        onClick={() => deleteNote(note.id)}
-      >
-        Delete
-      </button>
+      <div className="mt-3 flex gap-3">
+        <button
+          className="text-sm text-navy hover:text-sky transition-colors duration-200"
+          onClick={() => setEditing(true)}
+        >
+          Edit
+        </button>
+        <button
+          className="text-sm text-red-700 hover:text-red-900 transition-colors duration-200"
+          onClick={() => deleteNote(note.id)}
+        >
+          Delete
+        </button>
+      </div>
     </li>
   );
 }

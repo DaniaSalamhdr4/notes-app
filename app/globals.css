@@ -5,22 +5,20 @@
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --color-navy: #304B8E;
+  --color-sky: #4688BD;
+  --color-aqua: #83D7EA;
+  --color-cream: #F0EFE0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
 }
+
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: #F0EFE0;
+  color: #1f2937;
   font-family: Arial, Helvetica, sans-serif;
 }

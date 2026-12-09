@@ -54,56 +54,83 @@ async function handleGoogle() {
 }
 
   return (
-    <main className="mx-auto max-w-sm p-8">
-      <h1 className="text-2xl font-bold">Login</h1>
+    <main className="min-h-screen flex items-center justify-center bg-cream px-4">
+      <div className="w-full max-w-sm bg-white rounded-2xl shadow-xl p-10">
+        <h1 className="text-3xl font-semibold text-navy tracking-tight text-center">Login</h1>
 
-      <p className="mt-2 text-sm">
-        Current user: {loading ? "checking..." : user ? user.email : "none"}
-      </p>
+        <p className="mt-2 text-sm text-navy/60 text-center">
+          Current user: {loading ? "checking..." : user ? user.email : "none"}
+        </p>
 
-      <input
-        className="mt-4 w-full rounded border p-2"
-        type="email"
-        placeholder="Email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-      />
-      <input
-        className="mt-2 w-full rounded border p-2"
-        type="password"
-        placeholder="Password (min 6 chars)"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-      />
+        <div className="mt-8 space-y-5">
+          <div>
+            <label htmlFor="email" className="block text-sm font-medium text-navy mb-1.5">
+              Email
+            </label>
+            <input
+              id="email"
+              className="w-full rounded-lg border border-navy/20 bg-white px-4 py-3 text-base placeholder:text-navy/40 focus:outline-none focus:border-sky focus:ring-2 focus:ring-aqua/30 transition-colors duration-200"
+              type="email"
+              placeholder="Email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </div>
+          <div>
+            <label htmlFor="password" className="block text-sm font-medium text-navy mb-1.5">
+              Password
+            </label>
+            <input
+              id="password"
+              className="w-full rounded-lg border border-navy/20 bg-white px-4 py-3 text-base placeholder:text-navy/40 focus:outline-none focus:border-sky focus:ring-2 focus:ring-aqua/30 transition-colors duration-200"
+              type="password"
+              placeholder="Password (min 6 chars)"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </div>
 
-<div className="mt-4 flex gap-2">
-  <button
-    className="flex-1 rounded bg-green-600 px-4 py-2 text-white"
-    onClick={handleSignIn}
-  >
-    Sign in
-  </button>
-  <button
-    className="flex-1 rounded bg-blue-600 px-4 py-2 text-white"
-    onClick={handleSignUp}
-  >
-    Sign up
-  </button>
-</div>
+          <div className="flex gap-3">
+            <button
+              type="button"
+              className="flex-1 rounded-lg bg-navy px-4 py-3 text-white font-medium hover:bg-sky active:bg-navy/80 focus:outline-none focus:ring-2 focus:ring-aqua focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
+              onClick={handleSignIn}
+            >
+              Sign in
+            </button>
+            <button
+              type="button"
+              className="flex-1 rounded-lg bg-white border border-sky px-4 py-3 text-navy font-medium hover:bg-cream active:bg-cream/80 focus:outline-none focus:ring-2 focus:ring-aqua focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
+              onClick={handleSignUp}
+            >
+              Sign up
+            </button>
+          </div>
 
-<div className="my-4 flex items-center gap-2 text-sm text-gray-500">
-  <hr className="flex-1" />
-  or
-  <hr className="flex-1" />
-</div>
+          <div className="relative my-6">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-sky/30" />
+            </div>
+            <div className="relative flex justify-center text-sm">
+              <span className="px-4 bg-white text-navy/50">or</span>
+            </div>
+          </div>
 
-<button
-  className="w-full rounded border px-4 py-2"
-  onClick={handleGoogle}
->
-  Continue with Google
-</button>
-      {message && <p className="mt-4 text-sm">{message}</p>}
+          <button
+            type="button"
+            className="w-full rounded-lg border border-sky px-4 py-3 text-navy font-medium hover:bg-cream active:bg-cream/80 focus:outline-none focus:ring-2 focus:ring-aqua focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200 flex items-center justify-center gap-2"
+            onClick={handleGoogle}
+          >
+            Continue with Google
+          </button>
+
+          {message && (
+            <p className="mt-5 rounded-lg bg-cream border border-sky/30 px-4 py-3 text-sm text-navy text-center">
+              {message}
+            </p>
+          )}
+        </div>
+      </div>
     </main>
   );
 }

@@ -59,61 +59,83 @@ async function handleAdd() {
   }, [loading, user, router]);
 
   if (loading || !user) {
-    return <p className="p-8">Loading...</p>;
+    return <p className="p-8 text-navy/50 text-center">Loading...</p>;
   }
 
   return (
-    <main className="p-8">
-      <h1 className="text-3xl font-bold">My Notes</h1>
-      <p className="mt-2">Signed in as {user.email}</p>
-      <button
-        className="mt-4 rounded bg-gray-600 px-4 py-2 text-white"
-        onClick={() => signOut(auth)}
-      >
-        Sign out
-      </button>
-      <div className="mt-8 max-w-md">
-  <input
-    className="w-full rounded border p-2"
-    placeholder="Title"
-    value={title}
-    onChange={(e) => setTitle(e.target.value)}
-  />
-  <textarea
-    className="mt-2 w-full rounded border p-2"
-    placeholder="Content"
-    value={content}
-    onChange={(e) => setContent(e.target.value)}
-  />
-  <input
-    key={image ? "has-image" : "no-image"}
-    className="mt-2 block w-full text-sm"
-    type="file"
-    accept="image/*"
-    onChange={(e) => setImage(e.target.files?.[0] ?? null)}
-  />
-    <button
-      className="mt-2 rounded bg-blue-600 px-4 py-2 text-white disabled:opacity-50"
-      onClick={handleAdd}
-      disabled={saving}
-    >
-      {saving ? "Saving..." : "Add note"}
-    </button>
-    {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
-</div>
-{notesLoading ? (
-  <p className="mt-6 text-sm text-gray-500">Loading notes...</p>
-) : notes.length === 0 ? (
-  <p className="mt-6 text-sm text-gray-500">
-    No notes yet. Add your first one above.
-  </p>
-) : (
-  <ul className="mt-6 max-w-md space-y-2">
-    {notes.map((note) => (
-      <NoteItem key={note.id} note={note} />
-    ))}
-  </ul>
-)}
+    <main className="min-h-screen bg-cream p-8">
+      <div className="mx-auto max-w-md">
+        <h1 className="text-3xl font-bold text-navy">My Notes</h1>
+        <p className="mt-2 text-navy/70">Signed in as {user.email}</p>
+        <button
+          className="mt-4 rounded-lg bg-white border border-sky px-4 py-2 text-navy font-medium hover:bg-cream active:bg-cream/80 focus:outline-none focus:ring-2 focus:ring-aqua focus:ring-offset-2 transition-colors duration-200"
+          onClick={() => signOut(auth)}
+        >
+          Sign out
+        </button>
+        <div className="mt-8 bg-white rounded-2xl shadow-lg p-6">
+          <div className="space-y-5">
+            <div>
+              <label htmlFor="title" className="block text-sm font-medium text-navy mb-1.5">
+                Title
+              </label>
+              <input
+                id="title"
+                className="w-full rounded-lg border border-navy/20 bg-white px-4 py-3 text-base placeholder:text-navy/40 focus:outline-none focus:border-sky focus:ring-2 focus:ring-aqua/30 transition-colors duration-200"
+                placeholder="Title"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+              />
+            </div>
+            <div>
+              <label htmlFor="content" className="block text-sm font-medium text-navy mb-1.5">
+                Content
+              </label>
+              <textarea
+                id="content"
+                className="w-full rounded-lg border border-navy/20 bg-white px-4 py-3 text-base placeholder:text-navy/40 focus:outline-none focus:border-sky focus:ring-2 focus:ring-aqua/30 transition-colors duration-200"
+                placeholder="Content"
+                value={content}
+                onChange={(e) => setContent(e.target.value)}
+              />
+            </div>
+            <div>
+              <label htmlFor="image" className="block text-sm font-medium text-navy mb-1.5">
+                Image (optional, max 5MB)
+              </label>
+              <input
+                id="image"
+                key={image ? "has-image" : "no-image"}
+                className="block w-full text-sm"
+                type="file"
+                accept="image/*"
+                onChange={(e) => setImage(e.target.files?.[0] ?? null)}
+              />
+            </div>
+            <button
+              className="w-full rounded-lg bg-navy px-4 py-3 text-white font-medium hover:bg-sky active:bg-navy/80 focus:outline-none focus:ring-2 focus:ring-aqua focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
+              onClick={handleAdd}
+              disabled={saving}
+            >
+              {saving ? "Saving..." : "Add note"}
+            </button>
+            {error && <p className="text-sm text-red-700 text-center">{error}</p>}
+          </div>
+        </div>
+        {notesLoading ? (
+          <p className="mt-6 text-sm text-navy/50 text-center">Loading notes...</p>
+        ) : notes.length === 0 ? (
+          <p className="mt-6 text-sm text-navy/50 text-center">
+            No notes yet. Add your first one above.
+          </p>
+        ) : (
+          <ul className="mt-6 max-w-md space-y-3">
+            {notes.map((note) => (
+              <NoteItem key={note.id} note={note} />
+            ))}
+          </ul>
+        )}
+      </div>
     </main>
   );
 }
