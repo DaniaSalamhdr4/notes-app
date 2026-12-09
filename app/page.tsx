@@ -62,12 +62,12 @@ export default function Home() {
     onChange={(e) => setContent(e.target.value)}
   />
   <input
-  key={image ? "has-image" : "no-image"}
-  className="mt-2 block w-full text-sm"
-  type="file"
-  accept="image/*"
-  onChange={(e) => setImage(e.target.files?.[0] ?? null)}
-/>
+    key={image ? "has-image" : "no-image"}
+    className="mt-2 block w-full text-sm"
+    type="file"
+    accept="image/*"
+    onChange={(e) => setImage(e.target.files?.[0] ?? null)}
+  />
   <button
     className="mt-2 rounded bg-blue-600 px-4 py-2 text-white"
     onClick={handleAdd}
