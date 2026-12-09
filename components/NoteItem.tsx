@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { deleteNote, updateNote, type Note } from "@/lib/notes";
+import { Pencil, Trash2, Check, X } from "lucide-react";
 
 export default function NoteItem({ note }: { note: Note }) {
   const [editing, setEditing] = useState(false);
@@ -22,28 +23,30 @@ export default function NoteItem({ note }: { note: Note }) {
 
   if (editing) {
     return (
-      <li className="bg-white border border-sky/30 rounded-lg p-4 animate-scale-in">
+      <li className="glass rounded-2xl p-5 animate-scale-in">
         <input
-          className="w-full rounded-lg border border-navy/20 bg-white px-4 py-3 text-base placeholder:text-navy/40 focus:border-sky focus-ring transition-colors duration-200"
+          className="w-full rounded-xl bg-white/70 border border-white/80 px-4 py-3 text-base placeholder:text-navy/40 focus:border-sky focus-ring transition-colors duration-200"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
         />
         <textarea
-          className="mt-2 w-full rounded-lg border border-navy/20 bg-white px-4 py-3 text-base placeholder:text-navy/40 focus:border-sky focus-ring transition-colors duration-200"
+          className="mt-2 w-full rounded-xl bg-white/70 border border-white/80 px-4 py-3 text-base placeholder:text-navy/40 focus:border-sky focus-ring transition-colors duration-200"
           value={content}
           onChange={(e) => setContent(e.target.value)}
         />
-        <div className="mt-3 flex gap-3">
+        <div className="mt-4 flex gap-2">
           <button
-            className="rounded-lg bg-navy px-4 py-2 text-white font-medium text-sm hover:bg-sky active:bg-navy/90 hover-lift focus-ring transition-colors duration-200"
+            className="flex items-center gap-1.5 rounded-full bg-navy px-4 py-2 text-white font-medium text-sm hover:bg-sky active:bg-navy/90 focus-ring transition-colors duration-200"
             onClick={handleSave}
           >
+            <Check className="w-4 h-4" aria-hidden="true" />
             Save
           </button>
           <button
-            className="rounded-lg bg-white border border-sky px-4 py-2 text-navy font-medium text-sm hover:bg-cream active:bg-cream/80 hover-lift focus-ring transition-colors duration-200"
+            className="flex items-center gap-1.5 rounded-full bg-white/50 px-4 py-2 text-navy font-medium text-sm hover:bg-sky/10 hover:text-sky focus-ring transition-colors duration-200"
             onClick={handleCancel}
           >
+            <X className="w-4 h-4" aria-hidden="true" />
             Cancel
           </button>
         </div>
@@ -52,28 +55,30 @@ export default function NoteItem({ note }: { note: Note }) {
   }
 
   return (
-    <li className="bg-white border border-sky/30 rounded-lg p-4 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] hover:border-sky/50 hover:-translate-y-0.5 transition-all duration-300">
-      <h2 className="font-bold text-navy">{note.title}</h2>
-      <p className="mt-1 text-sm text-navy/70">{note.content}</p>
+    <li className="glass glass-hover rounded-2xl p-5">
+      <h2 className="font-semibold text-navy text-base">{note.title}</h2>
+      <p className="mt-1 text-sm text-navy/70 leading-relaxed">{note.content}</p>
       {note.imageUrl && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={note.imageUrl}
           alt={note.title}
-          className="mt-2 max-h-48 rounded border border-sky/20 transition-transform duration-500 hover:scale-[1.01]"
+          className="mt-3 max-h-52 rounded-xl border border-white/30"
         />
       )}
-      <div className="mt-3 flex gap-3">
+      <div className="mt-4 flex gap-2">
         <button
-          className="text-sm text-navy hover:text-sky transition-colors duration-200"
+          className="flex items-center gap-1.5 rounded-full bg-white/50 px-3 py-1.5 text-navy text-sm hover:bg-sky/10 hover:text-sky focus-ring transition-colors duration-200"
           onClick={() => setEditing(true)}
         >
+          <Pencil className="w-4 h-4" aria-hidden="true" />
           Edit
         </button>
         <button
-          className="text-sm text-red-700 hover:text-red-900 transition-colors duration-200"
+          className="flex items-center gap-1.5 rounded-full bg-white/50 px-3 py-1.5 text-red-700 text-sm hover:bg-red-50 focus-ring transition-colors duration-200"
           onClick={() => deleteNote(note.id)}
         >
+          <Trash2 className="w-4 h-4" aria-hidden="true" />
           Delete
         </button>
       </div>
